@@ -1,0 +1,37 @@
+info:
+  name: 'Arkya Guard'
+  identifier: 'ipguard'
+  description: 'Protected IPs per allocation, game profile per port and a Protection tab for your customers.'
+  flags: 'ignorePlaceholders'
+  version: '0.1.0'
+  target: 'beta-2026-08'
+  author: 'Arkya'
+  icon: 'icon.png'
+  website: ''
+
+admin:
+  view: 'admin/view.blade.php'
+  controller: 'admin/Controller.php'
+  css: ''
+  wrapper: ''
+
+dashboard:
+  css: ''
+  wrapper: ''
+  components: 'components'
+
+data:
+  directory: 'private'
+  public: ''
+  console: ''
+
+requests:
+  views: ''
+  app: 'app'
+  routers:
+    application: ''
+    client: 'routes/client.php'
+    web: ''
+
+database:
+  migrations: ''

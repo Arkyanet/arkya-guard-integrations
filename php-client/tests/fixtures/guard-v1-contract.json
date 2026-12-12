@@ -1,0 +1,317 @@
+{
+  "client": "arkya/guard-client 0.3.0 (arkya-guard integrations/php-client)",
+  "basePath": "/v1/guard/",
+  "auth": {
+    "header": "Authorization",
+    "scheme": "Bearer",
+    "keyPrefix": "agk_"
+  },
+  "error": {
+    "keys": ["code", "message"],
+    "codePrefix": "guard.",
+    "details": {
+      "guard.scopeMissing": ["missing"]
+    },
+    "retryAfter": {
+      "status": 429,
+      "header": "Retry-After",
+      "unit": "seconds"
+    }
+  },
+  "shapes": {
+    "ip": [
+      "id",
+      "ip",
+      "name",
+      "label",
+      "formula",
+      "status",
+      "basePriceMillicents",
+      "discountPct",
+      "priceMillicents",
+      "overage",
+      "tunnel",
+      "ports",
+      "portsVersion",
+      "prudenceUntil",
+      "served",
+      "limited",
+      "suspended",
+      "createdAt"
+    ],
+    "tunnel": [
+      "id",
+      "name",
+      "kind",
+      "remoteIp",
+      "keyless",
+      "endpoint",
+      "innerFront",
+      "innerPeer",
+      "state",
+      "lastSeenAt",
+      "error",
+      "ipIds"
+    ],
+    "tunnelConfig": ["router", "text"],
+    "traffic": ["available", "range", "series"],
+    "attackPage": ["items", "nextCursor"],
+    "volume": [
+      "month",
+      "bytes",
+      "includedBytes",
+      "overage",
+      "throttled",
+      "projectedBytes",
+      "paidSlices",
+      "history"
+    ],
+    "sales": ["open", "reason", "prices", "held", "preview"],
+    "link": ["url", "expiresAt"],
+    "key": ["id", "prefix", "scopes"]
+  },
+  "calls": [
+    {
+      "client": "key",
+      "method": "GET",
+      "path": "key",
+      "scope": null,
+      "status": 200,
+      "response": "key"
+    },
+    {
+      "client": "sales",
+      "method": "GET",
+      "path": "sales",
+      "scope": null,
+      "status": 200,
+      "response": "sales"
+    },
+    {
+      "client": "waitlist",
+      "method": "POST",
+      "path": "waitlist",
+      "scope": "guard.ips:write",
+      "status": 204,
+      "response": "empty"
+    },
+    {
+      "client": "ips",
+      "method": "GET",
+      "path": "ips",
+      "scope": "guard.ips:read",
+      "status": 200,
+      "response": "ip[]"
+    },
+    {
+      "client": "ip",
+      "method": "GET",
+      "path": "ips/{ip}",
+      "scope": "guard.ips:read",
+      "status": 200,
+      "response": "ip"
+    },
+    {
+      "client": "volume",
+      "method": "GET",
+      "path": "ips/{ip}/volume",
+      "scope": "guard.stats:read",
+      "status": 200,
+      "response": "volume"
+    },
+    {
+      "client": "orderIp",
+      "method": "POST",
+      "path": "ips",
+      "scope": "guard.ips:write",
+      "status": 201,
+      "response": "ip",
+      "body": {
+        "formula": "PRO",
+        "tunnelId": "{tunnel}",
+        "name": "srv-42.example.net",
+        "label": "Client #42",
+        "overage": "throttle",
+        "ports": [
+          {
+            "from": 25565,
+            "to": 25565,
+            "proto": "tcp",
+            "profile": "minecraft-java"
+          }
+        ]
+      }
+    },
+    {
+      "client": "updateIp",
+      "method": "PATCH",
+      "path": "ips/{ip}",
+      "scope": "guard.ips:write",
+      "status": 200,
+      "response": "ip",
+      "body": {
+        "label": null,
+        "overage": "overage"
+      }
+    },
+    {
+      "client": "setPorts",
+      "method": "PUT",
+      "path": "ips/{ip}/ports",
+      "scope": "guard.ips:write",
+      "status": 200,
+      "response": "ip",
+      "body": {
+        "ports": [
+          {
+            "from": 30120,
+            "to": 30120,
+            "proto": "both",
+            "profile": "fivem"
+          }
+        ],
+        "version": 1
+      }
+    },
+    {
+      "client": "setTunnel",
+      "method": "PUT",
+      "path": "ips/{ip}/tunnel",
+      "scope": "guard.ips:write",
+      "status": 200,
+      "response": "ip",
+      "body": {
+        "tunnelId": "{freeTunnel}"
+      }
+    },
+    {
+      "client": "setFormula",
+      "method": "PUT",
+      "path": "ips/{ip}/formula",
+      "scope": "guard.ips:write",
+      "status": 200,
+      "response": "ip",
+      "body": {
+        "formula": "PRO"
+      }
+    },
+    {
+      "client": "setOverage",
+      "method": "PUT",
+      "path": "ips/{ip}/overage",
+      "scope": "guard.ips:write",
+      "status": 200,
+      "response": "ip",
+      "body": {
+        "overage": "overage"
+      }
+    },
+    {
+      "client": "pause",
+      "method": "POST",
+      "path": "ips/{ip}/pause",
+      "scope": "guard.ips:write",
+      "status": 200,
+      "response": "ip"
+    },
+    {
+      "client": "resume",
+      "method": "POST",
+      "path": "ips/{ip}/resume",
+      "scope": "guard.ips:write",
+      "status": 200,
+      "response": "ip"
+    },
+    {
+      "client": "release",
+      "method": "DELETE",
+      "path": "ips/{ip}",
+      "scope": "guard.ips:write",
+      "status": 204,
+      "response": "empty"
+    },
+    {
+      "client": "tunnels",
+      "method": "GET",
+      "path": "tunnels",
+      "scope": "guard.ips:read",
+      "status": 200,
+      "response": "tunnel[]"
+    },
+    {
+      "client": "tunnel",
+      "method": "GET",
+      "path": "tunnels/{tunnel}",
+      "scope": "guard.ips:read",
+      "status": 200,
+      "response": "tunnel"
+    },
+    {
+      "client": "createTunnel",
+      "method": "POST",
+      "path": "tunnels",
+      "scope": "guard.tunnels:write",
+      "status": 201,
+      "response": "tunnel",
+      "body": {
+        "name": "edge",
+        "kind": "gre",
+        "remoteIp": "203.0.113.7"
+      }
+    },
+    {
+      "client": "tunnelConfig",
+      "method": "GET",
+      "path": "tunnels/{tunnel}/config?router=linux",
+      "scope": "guard.tunnels:write",
+      "status": 200,
+      "response": "tunnelConfig"
+    },
+    {
+      "client": "rotateTunnel",
+      "method": "POST",
+      "path": "tunnels/{tunnel}/rotate",
+      "scope": "guard.tunnels:write",
+      "status": 200,
+      "response": "tunnel"
+    },
+    {
+      "client": "deleteTunnel",
+      "method": "DELETE",
+      "path": "tunnels/{freeTunnel}",
+      "scope": "guard.tunnels:write",
+      "status": 204,
+      "response": "empty"
+    },
+    {
+      "client": "link",
+      "method": "POST",
+      "path": "links",
+      "scope": "guard.whitelabel:read",
+      "status": 201,
+      "response": "link",
+      "body": {
+        "ipId": "{ip}",
+        "port": 25565,
+        "ttlSeconds": 3600
+      }
+    },
+    {
+      "client": "stats",
+      "method": "GET",
+      "path": "ips/{ip}/stats?range=24h",
+      "scope": "guard.stats:read",
+      "status": 200,
+      "response": "traffic"
+    },
+    {
+      "client": "attacks",
+      "method": "GET",
+      "path": "ips/{ip}/attacks",
+      "scope": "guard.stats:read",
+      "status": 200,
+      "response": "attackPage"
+    }
+  ],
+  "pending": []
+}

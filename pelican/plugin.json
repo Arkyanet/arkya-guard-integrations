@@ -1,0 +1,17 @@
+{
+    "id": "arkya-guard",
+    "name": "Arkya Guard",
+    "author": "Arkya",
+    "version": "1.0.0",
+    "description": "Protected IPs: game profile per allocation and a Protection page for each server, in your own brand.",
+    "category": "plugin",
+    "url": "https://arkya.gg",
+    "namespace": "ProtectedIps\\Pelican",
+    "class": "ArkyaGuardPlugin",
+    "panels": [
+        "admin",
+        "server"
+    ],
+    "panel_version": "^1.0.0-rc.4",
+    "api_version": 1
+}

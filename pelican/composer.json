@@ -1,0 +1,27 @@
+{
+    "name": "arkya/guard-pelican",
+    "description": "Pelican panel plugin for hosted IP protection (development only: the panel loads the plugin without Composer).",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ProtectedIps\\Pelican\\": "src/",
+            "ProtectedIps\\Pelican\\Tests\\": "tests/"
+        },
+        "files": [
+            "lib/autoload.php"
+        ]
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.0"
+        },
+        "sort-packages": true
+    }
+}

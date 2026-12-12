@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  tests:
+    name: Tests PHP ${{ matrix.php }} (${{ matrix.module }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        php: ["8.1", "8.4"]
+        module: [php-client, pterodactyl, pelican, whmcs]
+        exclude:
+          - module: pelican
+            php: "8.1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, json
+          tools: composer
+      - name: Composer
+        working-directory: ${{ matrix.module }}
+        run: composer install --no-interaction --no-progress
+      - name: PHPUnit
+        working-directory: ${{ matrix.module }}
+        run: vendor/bin/phpunit
+
+  archives:
+    name: Archives et release
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archives
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          (cd pterodactyl && zip -qr ../dist/ipguard.blueprint conf.yml icon.png admin app components private routes)
+          (cd pelican && zip -qr ../dist/arkya-guard-pelican.zip plugin.json README.md config database lang lib resources src)
+          (cd whmcs && zip -qr ../dist/arkya-guard-whmcs.zip modules README.md)
+          (cd dist && sha256sum * > SHA256SUMS)
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes

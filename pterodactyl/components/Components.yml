@@ -1,0 +1,5 @@
+Navigation:
+  SubNavigation:
+    AdditionalServerItems: 'ProtectionNavItem'
+  Routes:
+    - { Name: '', Path: '/ip-protection', Type: 'server', Component: 'Protection', AdminOnly: 'false' }
